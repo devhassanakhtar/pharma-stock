@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import AppSidebar  from "@/components/app-sidebar";
+import AppSidebar from "@/components/app-sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,8 +27,11 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <SidebarProvider>
           <AppSidebar />
-          <main>
-            <SidebarTrigger />
+          <main className="relative flex-1 w-full min-w-0">
+            <div className="flex h-10 w-10 justify-center items-center fixed bottom-5 right-5 z-50 rounded-full bg-emerald-700 border-slate-200 md:hidden">
+              <SidebarTrigger className="h-9 w-9 text-white rounded-full hover:bg-emerald-700 hover:text-slate-300" />
+            </div>
+
             {children}
           </main>
         </SidebarProvider>

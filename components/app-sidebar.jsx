@@ -12,6 +12,7 @@ import {
   SidebarMenuItem,
   SidebarFooter,
   SidebarHeader,
+  useSidebar,
 } from "@/components/ui/sidebar";
 
 import {
@@ -40,15 +41,20 @@ const items = [
 
 const AppSidebar = () => {
   const pathname = usePathname();
+  const { toggleSidebar } = useSidebar();
 
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader className="px-4 py-4 group-data-[collapsible=icon]:px-2">
         <SidebarMenu>
           <SidebarMenuItem className="flex items-center gap-3 group-data-[collapsible=icon]:justify-center">
-            <div className="flex h-10 w-10 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:rounded-lg shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white">
-              <Pill className="h-6 w-6 group-data-[collapsible=icon]:h-4 group-data-[collapsible=icon]:w-4" />
-            </div>
+            <button
+              type="button"
+              onClick={toggleSidebar}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-emerald-600 text-white transition hover:bg-emerald-700 group-data-[collapsible=icon]:h-9 group-data-[collapsible=icon]:w-9 cursor-pointer"
+            >
+              <Pill className="h-6 w-6 group-data-[collapsible=icon]:h-5 group-data-[collapsible=icon]:w-5" />
+            </button>
 
             <div className="group-data-[collapsible=icon]:hidden">
               <h2 className="text-sm font-bold text-slate-900">PharmaStock</h2>
@@ -60,7 +66,9 @@ const AppSidebar = () => {
 
       <SidebarContent className="py-4">
         <SidebarGroup>
-          <SidebarGroupLabel className="font-medium">Main Menu</SidebarGroupLabel>
+          <SidebarGroupLabel className="font-medium">
+            Main Menu
+          </SidebarGroupLabel>
 
           <SidebarGroupContent>
             <SidebarMenu className="space-y-1">
