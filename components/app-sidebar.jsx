@@ -33,7 +33,6 @@ const items = [
   { title: "Dashboard", url: "/", icon: LayoutDashboard },
   { title: "Medicines", url: "/medicines", icon: Pill },
   { title: "Suppliers", url: "/suppliers", icon: Users },
-  { title: "Stock", url: "/stock", icon: Package },
   { title: "Sales", url: "/sales", icon: ShoppingCart },
   { title: "Reports", url: "/reports", icon: BarChart3 },
   { title: "Settings", url: "/settings", icon: Settings },
